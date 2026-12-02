@@ -1,0 +1,79 @@
+
+#include <iostream>
+using namespace std;
+
+#define INF 99999
+
+int main()
+{
+    int n;
+
+    cout << "Enter number of vertices: ";
+    cin >> n;
+
+    int dist[10][10];
+
+    cout << "Enter adjacency matrix:\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            cin >> dist[i][j];
+        }
+    }
+
+    // Floyd-Warshall Algorithm
+    for (int k = 0; k < n; k++)
+    {
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < n; j++)
+            {
+                if (dist[i][k] != INF &&
+                    dist[k][j] != INF &&
+                    dist[i][k] + dist[k][j] < dist[i][j])
+                {
+                    dist[i][j] =
+                        dist[i][k] + dist[k][j];
+                }
+            }
+        }
+    }
+
+    cout << "\nShortest Distance Matrix:\n";
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            if (dist[i][j] == INF)
+                cout << "INF ";
+            else
+                cout << dist[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
+Sample Input
+Use 99999 to represent no direct edge.
+
+Enter number of vertices: 4
+
+Enter adjacency matrix:
+0 5 99999 10
+99999 0 3 99999
+99999 99999 0 1
+99999 99999 99999 0
+
+Sample Output
+
+Shortest Distance Matrix:
+
+0 5 8 9
+INF 0 3 4
+INF INF 0 1
+INF INF INF 0
